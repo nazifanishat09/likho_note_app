@@ -111,3 +111,8 @@ Font/              Bundled Times New Roman and Roboto font files
 - Add translation keys for both `en` and `bn` in
   `lib/localization/app_translations.dart`.
 - Add or change named routes in `lib/routes/app_routes.dart`.
+
+
+
+
+![image alt](https://github.com/nazifanishat09/likho_note_app/blob/cc5e2a7f188b34291fe8854355f6e630a48444d6/Lekho%20Note.png)
