@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../controllers/app_controller.dart';
 import '../widgets/app_navigation.dart';
+import '../widgets/app_navigation_drawer.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});

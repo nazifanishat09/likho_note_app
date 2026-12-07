@@ -21,10 +21,10 @@ abstract class AppRoutes {
   static const about = '/about';
 
   static final pages = <GetPage<dynamic>>[
-    GetPage(name: splash, page: () => const SplashView()),
-    GetPage(name: login, page: () => const LoginView()),
-    GetPage(name: signup, page: () => const SignupView()),
-    GetPage(name: home, page: () => const HomeView()),
+    GetPage(name: splash, page: () =>  SplashView()),
+    GetPage(name: login, page: () =>  LoginView()),
+    GetPage(name: signup, page: () => SignupView()),
+    GetPage(name: home, page: () =>  HomeView()),
     GetPage(
       name: noteEditor,
       page: () {

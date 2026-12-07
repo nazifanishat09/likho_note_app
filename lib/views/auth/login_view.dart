@@ -9,7 +9,7 @@ import '../../widgets/app_primary_button.dart';
 import '../../widgets/custom_text_widget.dart';
 
 class LoginView extends StatefulWidget {
-  const LoginView({super.key});
+  LoginView({super.key});
 
   @override
   State<LoginView> createState() => _LoginViewState();
@@ -32,7 +32,7 @@ class _LoginViewState extends State<LoginView> {
     final auth = Get.find<AuthController>();
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration:  BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -52,11 +52,11 @@ class _LoginViewState extends State<LoginView> {
                       child: Container(
                         width: 76.r,
                         height: 76.r,
-                        decoration: const BoxDecoration(
+                        decoration:  BoxDecoration(
                           color: AppConfig.purpleLight,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child:  Icon(
                           Icons.note_alt_rounded,
                           size: 42,
                           color: AppConfig.purple,

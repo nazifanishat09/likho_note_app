@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../controllers/note_controller.dart';
 import '../widgets/app_navigation.dart';
+import '../widgets/app_navigation_drawer.dart';
 
 class TrashView extends StatelessWidget {
   const TrashView({super.key});

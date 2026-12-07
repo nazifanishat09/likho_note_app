@@ -73,16 +73,14 @@ class NoteCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 6.h),
-            Expanded(
-              child: Text(
-                note.content,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppConfig.textSecondary,
-                  fontSize: 13.sp,
-                  height: 1.45,
-                ),
+            Text(
+              note.content,
+              maxLines: 4,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppConfig.textSecondary,
+                fontSize: 13.sp,
+                height: 1.45,
               ),
             ),
             if (date != null)

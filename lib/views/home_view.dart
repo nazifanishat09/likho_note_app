@@ -6,10 +6,12 @@ import '../config/app_config.dart';
 import '../controllers/note_controller.dart';
 import '../routes/app_routes.dart';
 import '../widgets/app_navigation.dart';
+import '../widgets/app_navigation_drawer.dart';
 import '../widgets/note_card.dart';
+import '../widgets/note_search_bar.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  HomeView({super.key});
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -45,48 +47,22 @@ class _HomeViewState extends State<HomeView> {
         child: Column(
           children: [
             SizedBox(height: 8.h),
-            TextField(
-              controller: searchController,
-              onChanged: (value) =>
-                  Get.find<NoteController>().search.value = value,
-              decoration: InputDecoration(
-                hintText: 'search_notes'.tr,
-                prefixIcon: const Icon(Icons.search, color: AppConfig.purple),
-                suffixIcon: Obx(
-                  () => notes.search.value.isEmpty
-                      ? const SizedBox.shrink()
-                      : IconButton(
-                          icon: const Icon(
-                            Icons.close,
-                            color: AppConfig.purple,
-                          ),
-                          onPressed: () {
-                            searchController.clear();
-                            notes.search.value = '';
-                          },
-                        ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: const BorderSide(
-                    color: AppConfig.purple,
-                    width: 1.4,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: const BorderSide(
-                    color: AppConfig.purpleDark,
-                    width: 2,
-                  ),
-                ),
+            Obx(
+              () => NoteSearchBar(
+                controller: searchController,
+                hasQuery: notes.search.value.isNotEmpty,
+                onChanged: (value) => notes.search.value = value,
+                onClear: () {
+                  searchController.clear();
+                  notes.search.value = '';
+                },
               ),
             ),
             SizedBox(height: 12.h),
             Expanded(
               child: Obx(() {
                 if (notes.isLoading.value && notes.notes.isEmpty) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator());
                 }
                 final filtered = notes.filteredNotes;
                 if (filtered.isEmpty) {
@@ -109,18 +85,12 @@ class _HomeViewState extends State<HomeView> {
                     ),
                   );
                 }
-                final columns = MediaQuery.sizeOf(context).width > 600 ? 3 : 2;
                 return RefreshIndicator(
                   onRefresh: notes.loadNotes,
-                  child: GridView.builder(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      crossAxisSpacing: 10.w,
-                      mainAxisSpacing: 10.h,
-                      mainAxisExtent: 160.h,
-                    ),
+                  child: ListView.separated(
+                    physics: AlwaysScrollableScrollPhysics(),
                     itemCount: filtered.length,
+                    separatorBuilder: (_, _) => SizedBox(height: 10.h),
                     itemBuilder: (_, index) {
                       final note = filtered[index];
                       return NoteCard(
@@ -141,11 +111,11 @@ class _HomeViewState extends State<HomeView> {
         onPressed: () => Get.toNamed(AppRoutes.noteEditor),
         backgroundColor: AppConfig.purple,
         foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
+        icon: Icon(Icons.add),
         label: Text('add_note'.tr),
       ),
-      drawer: const AppNavigationDrawer(),
-      bottomNavigationBar: const AppBottomNavigationBar(),
+      drawer: AppNavigationDrawer(),
+      bottomNavigationBar: AppBottomNavigationBar(),
     );
   }
 }
